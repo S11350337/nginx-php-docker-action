@@ -1,0 +1,36 @@
+# workflow_name: 定義這個 Actions 的名稱，會顯示在 GitHub UI
+name: Docker Image Build for Nginx/PHP
+
+# on: 定義何時觸發這個工作流程
+on:
+  push:
+    branches: [ master ] # 在推送到 master (或 main) 分支時觸發
+  pull_request:
+    branches: [ master ] # 在對 master (或 main) 分支發起 Pull Request 時觸發
+
+# jobs: 定義工作流程中的一個或多個工作
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    
+    # 步驟 1: 檢出程式碼 (Checkout repository)
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    # 步驟 2: 建構 Docker 映像檔 (Build Docker Image)
+    # 執行 docker build 命令
+    - name: Build Docker Image
+      run: |
+        echo "Starting Docker image build..."
+        docker build -t myrepo/myapp .
+        
+    # 步驟 3: 驗證映像檔建構結果
+    - name: Verify Image
+      run: |
+        echo "Verifying image creation..."
+        docker images
+        
+    # 由於沒有設定 Registry，建構完成後映像檔會存在於 Runner 上，然後 Runner 會銷毀
+    # 這證明了您的 CI/CD 流程能夠成功執行建構步驟。
